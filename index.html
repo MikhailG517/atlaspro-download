@@ -38,15 +38,15 @@ footer a{color:#81d9c9;margin-left:24px;white-space:nowrap}strong{color:#f0f8fc}
 <div class="row"><main>
 <div class="kicker">ECARX NL-3BEU</div>
 <h1>Диагностика<br>магнитолы</h1>
-<p>Сохраните отчёт без root. С root можно скопировать boot, recovery и system. Копии и журнал сохраняются на USB-флешку, без неё — в память ГУ.</p>
-<a class="button" href="/atlas-1.0.7.apk" download="atlas-1.0.7.apk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать APK · 1.0.7</a>
-<div class="meta">Версия 1.0.7 &nbsp; · &nbsp; 63 КБ &nbsp; · &nbsp; Android 5.1</div>
+<p>Отчёт включает ota-check.txt. Для отправки не нужны root и флешка. С root можно сохранить копии boot, recovery и system на USB или в память ГУ.</p>
+<a class="button" href="/atlas-1.0.8.apk" download="atlas-1.0.8.apk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать APK · 1.0.8</a>
+<div class="meta">Версия 1.0.8 &nbsp; · &nbsp; 63 КБ &nbsp; · &nbsp; Android 5.1</div>
 </main><aside>
 <h2>Первый запуск</h2>
 <ol>
-<li><span>1</span>На стоянке откройте <b>atlas-1.0.7.apk</b> из загрузок браузера или через ApkInstaller в GMC.</li>
-<li><span>2</span>Запустите <b>Atlas ГУ</b> и нажмите <b>«Сохранить отчёт»</b>. На экране появится путь к файлу.</li>
-<li><span>3</span>Выберите <b>«Показать и отправить»</b> и проверьте текст. <em id="method">Нажмите <b>«Копировать»</b> и вставьте отчёт в чат.</em></li>
+<li><span>1</span>На стоянке откройте <b>atlas-1.0.8.apk</b> из загрузок браузера или через ApkInstaller в GMC.</li>
+<li><span>2</span>Откройте <b>Atlas ГУ</b>. Если автоотправка включена, дождитесь сообщения о приёме отчёта и OTA. Сообщите номер в чате.</li>
+<li><span>3</span>Для ручной отправки выберите <b>«Показать и отправить»</b> и проверьте текст. <em id="method">Нажмите <b>«Копировать»</b> и вставьте отчёт в чат.</em></li>
 </ol></aside></div>
 <footer><div><span id="status">Приём отчётов на сайте пока недоступен.</span> Образы на сайт не отправляются.</div><a href="/SHA256SUMS.txt">Проверить SHA-256</a></footer>
 </div><script>
@@ -55,7 +55,7 @@ footer a{color:#81d9c9;margin-left:24px;white-space:nowrap}strong{color:#f0f8fc}
   req.open('GET', '/api/v1/status', true);
   req.timeout = 6000;
   req.onload = function () {
-    if (req.status !== 200 || req.responseText !== 'ATLAS-REPORTS-1') return;
+    if (req.status !== 200 || req.responseText !== 'ATLAS-REPORTS-1' || req.getResponseHeader('X-Atlas-OTA') !== '1') return;
     var status = document.getElementById('status');
     status.className = 'available';
     status.textContent = 'Приём отчётов доступен.';
