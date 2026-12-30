@@ -1,8 +1,8 @@
 {
   "package": "ru.iotrus.atlas",
-  "versionName": "1.0.8",
-  "versionCode": 10008,
-  "bytes": 62177,
-  "url": "https://atlas.iotrus.ru/atlas-1.0.8.apk",
-  "sha256": "35fbc8a0e4bfc97d3ed6e5097e8d8f8973d4b14d38381f6d481b0b3788809e7b"
+  "versionName": "1.0.11",
+  "versionCode": 10011,
+  "bytes": 82727,
+  "url": "https://atlas.iotrus.ru/atlas-1.0.11.apk",
+  "sha256": "354bf48fc53cc887266b6f723ee0a70c13dabce505fc8c0deec3f3a2b97750d4"
 }
